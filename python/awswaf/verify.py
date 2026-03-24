@@ -1,11 +1,7 @@
 import binascii
 import hashlib
 import itertools
-from typing import (
-    Any,
-    Callable,
-    Optional
-)
+from typing import Any, Callable, Optional, Union
 
 
 def _check(digest: bytes, difficulty: int) -> bool:
@@ -60,7 +56,7 @@ def compute_scrypt_nonce(
     return None
 
 
-CHALLENGE_TYPES: dict[str, Callable[..., Any]] = {
+CHALLENGE_TYPES: dict[str, Union[Callable[..., Any], str]] = {
     'h72f957df656e80ba55f5d8ce2e8c7ccb59687dba3bfb273d54b08a261b2f3002': compute_scrypt_nonce,
     'h7b0c470f0cfe3a80a9e26526ad185f484f6817d0832712a4a37a908786a6a67f': hash_pow,
     'ha9faaffd31b4d5ede2a2e19d2d7fd525f66fee61911511960dcbb52d3c48ce25': "mp_verify"
