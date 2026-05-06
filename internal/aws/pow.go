@@ -73,11 +73,17 @@ var ChallengeTypes = map[string]interface{}{
 }*/
 
 func SolveChallenge(challengeType, challengeInput, checksum string, difficulty int) (string, error) {
-	if challengeType == "h72f957df656e80ba55f5d8ce2e8c7ccb59687dba3bfb273d54b08a261b2f3002" {
+	switch challengeType {
+	case "h72f957df656e80ba55f5d8ce2e8c7ccb59687dba3bfb273d54b08a261b2f3002":
 		return ComputeScryptNonce(challengeInput, checksum, difficulty)
-	} else if challengeType == "h7b0c470f0cfe3a80a9e26526ad185f484f6817d0832712a4a37a908786a6a67f" {
+	case "h7b0c470f0cfe3a80a9e26526ad185f484f6817d0832712a4a37a908786a6a67f":
 		return HashPoW(challengeInput, checksum, difficulty)
-	} else {
+	case MpVerifyType:
+		// 'NetworkBandwidth' challenge: returns a base64 buffer of zero bytes
+		// sized by difficulty; submitted via multipart to /mp_verify (handled in Run).
+		// Algorithm from pytr-org/pytr#320 (MIT, Felixoid).
+		return NetworkBandwidth(challengeInput, checksum, difficulty)
+	default:
 		return "", fmt.Errorf("unknown challengeType: %s", challengeType)
 	}
 }

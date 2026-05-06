@@ -288,10 +288,16 @@ func (a *Waf) Run() (string, error) {
 	if err != nil {
 		return "", err
 	}
-	
+
 	payload, err := a.BuildPayload(inputs)
 	if err != nil {
 		return "", err
+	}
+
+	// NetworkBandwidth uses /mp_verify with multipart form-data;
+	// other challenge types use /verify with JSON body.
+	if inputs.ChallengeType == MpVerifyType {
+		return a.VerifyMultipart(payload)
 	}
 	return a.Verify(payload)
 }
