@@ -1,4 +1,4 @@
-# AWS WAF (Amazon Web Services Web Application Firewall) Solver
+# AWS WAF (Amazon Web Services Web Application Firelwall) Solver
 
 <div>
     <img src="https://wakatime.com/badge/user/839267df-3912-44c6-97f4-9e3f0425b716/project/9dc3053a-dbfd-480c-8ec8-e6cf10663105.svg" alt="wakatime">
